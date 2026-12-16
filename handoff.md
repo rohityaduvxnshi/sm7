@@ -6,6 +6,54 @@ Read CLAUDE.md first; this file is the fast-moving state on top of it.
 
 ---
 
+## SEMESTER 8 STARTED — SYNOPSIS, MAJOR WPR TRACK, STATUS `[16 Dec 2026]` — START HERE
+
+**Goal:** Rohit's three asks on 16 Dec 2026: (1) fill the Sem 8 synopsis form ("synopsis format December
+2026.docx") as DOCX + PDF; (2) set up the Sem 8 WPR track like Sem 7, with every week computed; (3) report Sem 8
+progress (% done, % left, timeline). Window from the Amizone registration: ETMJ100, 14 Dec 2026 – 12 Mar 2027 (89
+days, 13 weeks); title = the Sem 7 title (Rohit confirmed); Group 148; approval Pending.
+
+**Current state:**
+- Synopsis built: `sem8_major/submission/pdf/G148_Sem8_Synopsis.pdf` (7 pp., fonts embedded) and
+  `…/source_docx/G148_Sem8_Synopsis.docx`. Waiting on signatures and Rohit's upload.
+- WPR 1 rendered: `sem8_major/submission/pdf/G148_Sem8_WPR_Week01.pdf` (1 page, dated 23 Dec 2026).
+  WPRs 2–13: HTML with planned target + placeholder only.
+- Repo health: all selfchecks pass 16 Dec; Paper 2 draft rebuilds byte-identically. A5 still not launched.
+- Progress estimate: ~35% of Sem 8 done (34% / 35% by two methods); experimental ~85%; ~26–39 person-days left.
+- Verified before delivery by a 4-lens adversarial workflow (provenance, integrity, consistency, overlap); all
+  confirmed findings applied (CLAUDE.md §13 item 5).
+
+**Active files:** `sem8_major/submission/{templates,build/synopsis,source_docx,pdf}`;
+`sem8_major/wpr/{weeks.py,make_wpr.py,wpr_week01..13.html,amizone_entries.md,wpr_cumulative.md}`.
+
+**Changes it made:** the two folders above (new); CLAUDE.md §7 (Major WPR track), §12 items 27–31, §13 status;
+plan Table 5 S8 rows dated + §9 item 4 resolved; `paper2/README.md` item 15 (ViT preprocessing vs pretrained
+config); `sem8_major/README.md` folder list. Kaggle untouched.
+
+**Failed attempts / gotchas:**
+- The docx skill's XSD validator needs `defusedxml` (not installed). Word's own open + save inside
+  `export_pdf.ps1` is the round-trip check instead.
+- A `pageBreakBefore` on the schedule heading made the synopsis 8 pages: page 4 is genuinely full, and the
+  thumbnail's "blank" was margin. Reverted.
+- WPR 1 first rendered at 2 pages; the status rows were shortened. `make_wpr.py --pdf` now fails on more than one
+  page.
+- A Bash `sleep 120` under the default 120 s timeout is moved to the background; use ≤100 s with a larger
+  timeout.
+
+**Next steps:**
+- Rohit:
+  1. Own-voice pass over the synopsis text (`content.py`; CLAUDE.md §10), then Claude rebuilds and re-checks
+     facts and citations; then signatures and upload.
+  2. Before the WPR 1 upload (Wed 23 Dec): confirm rolls 568/449 (item 12) and the WPR form (item 28); edit
+     `weeks.py` for anything done by Sun 20 Dec; re-run `make_wpr.py --pdf 1`; add 1 to `SUBMITTED`.
+  3. Launch A5 before 24 Dec (steps in the 17 Oct START HERE below).
+  4. Revoke the `KGAT_` token and delete that file.
+  5. Get the ETMJ100 guidelines and calendar (CLAUDE.md item 27).
+- Claude: merge A5 when the zips land (17 Oct START HERE steps 2–4). Each week after it ends, write that week's
+  `work_done` from the repo, render the WPR, add the Amizone block and the cumulative row.
+
+---
+
 ## TRACK A — SEM 7 FINAL REPORT BUILT `[20 Oct 2026]` — upload due 26 Oct
 
 **Goal:** the final NTCC Minor Project report as a PDF in the Amity ETMN100 format (guidelines and a sample
@@ -38,7 +86,7 @@ blue back cover. After editing any `chapters/*.md`, run `build_report.ps1`.
 
 ---
 
-## START HERE — next session (written 17 Oct 2026, at session close)
+## START HERE as written 17 Oct 2026 — its A5 and P2 steps still apply (read the 16 Dec 2026 block above first)
 
 **State in one line:** A1–A4 done and gated (G1–G4); A6 done, G6 passed; **P1 draft v1 written and reviewed**
 (`sem8_major/paper2/paper2_draft_v1.md`, assembled from `paper2/sections/*.md`); A5 prepared, not launched;

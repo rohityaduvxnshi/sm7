@@ -1,0 +1,11 @@
+# Amizone WPR portal entries — Semester 8 Major Project (Target / Achievements / Future Work Plans)
+
+One block per week, matching the uploaded WPR PDF; keep numbers identical to the PDFs. A block
+reports completed work only: a mid-week draft (as for Week 1) is revised after the week ends and
+before the upload. Target = that week's target in weeks.py; Future Work Plans = the next week's.
+
+## Week 1 (14/12/2026 - 20/12/2026) — upload with G148_Sem8_WPR_Week01.pdf by 23/12/2026
+
+- Target For The Week: Register the Major Project on Amizone, prepare the project synopsis with the Semester 8 schedule, and check the state of the implementation started in Semester 7.
+- Achievements: The Major Project (ETMJ100) is registered on Amizone for 14 December 2026 to 12 March 2027 (89 days) under the Semester 7 project title; approval is pending. The project synopsis was prepared in the official format, with the abstract, methodology, hardware and software requirements, justification, a week-by-week schedule for the 13 project weeks and eleven references. The implementation begun in Semester 7 on the guide's instruction of 15 August 2026 was checked again: the built-in checks of the data loading, result merging and table scripts pass, and the result tables and the first draft of the experimental paper were regenerated from the logged runs without any change. Complete before this window (August–October 2026): the development environment and fixed data split, the ten-run training matrix with three repeat runs, the cross-generator evaluation on four unseen generators, the Grad-CAM galleries and the result tables and figures. The check also found that all five models were given inputs normalised with ImageNet statistics, while the pretrained Vision Transformer weights expect different values; whether to report this as a limitation or repeat the two Vision Transformer runs is to be decided with the guide. Remaining, scheduled over the 13 weeks: the three ablation runs, the demonstration program, the major project report and the presentation; the research paper follows the report.
+- Future Work Plans: Launch the three ResNet50 ablation runs on Kaggle (augmentation off; input resolution 64 and 128 pixels).

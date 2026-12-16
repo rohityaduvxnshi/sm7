@@ -158,9 +158,11 @@ The hard Semester 7 commitment is **B0 and B1** — environment, data, split, re
 | B5 | 21–27 Sep | Grad-CAM galleries; cross-generator GenImage evaluation, both preprocessing conditions | `figures/gradcam/`, `results/crossgen.csv` | DONE 15 Oct 2026 via §7a A4 (G4 passed; date lapsed) |
 | B6 | 28 Sep–4 Oct | Ablations (augmentation, resolution); buffer for reruns | Ablation rows in `runs.csv` | superseded by §7a A5 — PREPARED 15 Oct 2026 (configs, notebooks, real time budget); Kaggle launch pending (Rohit) |
 | B7 | 5–9 Oct | Consolidation only — result tables and figures generated from the CSVs. Deliberately light: this is Semester 7 guide-review week for the paper | `results/tables/`, `figures/` | DONE 15 Oct 2026 via §7a A6 (G6 passed; date lapsed) |
-| S8-1 | relative | Re-verification runs; any ablations not finished | Updated `runs.csv` | NOT STARTED |
-| S8-2 | relative | Paper 2 draft following the Karki et al. schema (= §10 phase P1; feeds both the major report and the merged publication) | Paper 2 sections | DRAFT v1 17 Oct 2026 (`sem8_major/paper2/`; Table 9 pending A5) |
-| S8-3 | relative | Major project report, viva and demo preparation | Report DOCX → PDF | NOT STARTED |
+| S8-1 | W2–W3: 21 Dec 2026 – 3 Jan 2027 (dated 16 Dec 2026) | Re-verification runs; any ablations not finished (= A5) | Updated `runs.csv` | Health checks re-run 16 Dec 2026, all pass; A5 PREPARED, launch pending (Rohit) |
+| S8-2 | done before the window | Paper 2 draft following the Karki et al. schema (= §10 phase P1; feeds both the major report and the merged publication) | Paper 2 sections | DRAFT v1 17 Oct 2026 (`sem8_major/paper2/`; Table 9 pending A5) |
+| S8-3 | W4–W13: 4 Jan – 12 Mar 2027 (dated 16 Dec 2026) | Major project report, viva and demo preparation, week by week as in the synopsis schedule (Table 2) and `sem8_major/wpr/weeks.py` | Report DOCX → PDF | NOT STARTED |
+
+**Semester 8 calendar `[CONFIRMED — Amizone registration, 16 Dec 2026]`:** Major Project ETMJ100, 14 Dec 2026 – 12 Mar 2027 (89 days, 13 weeks; W1 = 14–20 Dec, W13 = Mon 8 – Fri 12 Mar). The synopsis (`sem8_major/submission/`) carries the week chart; WPRs are generated from `sem8_major/wpr/`.
 
 ## 7a. Acceleration amendment `[CONFIRMED — adopted 20 August 2026 at Rohit's request; verified by a 5-lens adversarial review the same day, 32 findings fixed]`
 
@@ -846,7 +848,7 @@ Concrete form of the CLAUDE.md §6 rules:
 | 1 | GenImage access path — RESOLVED 18 Aug 2026, see `data/genimage_access_note.md`: primary route (updated the same day) is the Kaggle-native `yangsangtai/tiny-genimage` (8.35 GB, all four target generators, CC-BY-NC-SA-4.0; the Hugging Face Tiny-GenImage parquet is a mirror of it), fallback is the official Google Drive release; per-generator counts verified 15 Oct 2026 at the A4 run (500 real / 500 fake per generator in `val`, so 1,000 images per cell rather than the planned 2,000–3,000); real-image provenance (paired ImageNet) rests on the GenImage paper, files consistent (JPEG, ~500×375) | — |
 | 2 | Kaggle GPU quota — RESOLVED 20 Aug 2026: 30 h GPU + 20 h TPU per week, confirmed from the account quota page | — |
 | 3 | Role split between Rohit, Vishal and Hardik (CLAUDE.md open item 4) — no task in this plan is assigned until it is settled | Before B2 |
-| 4 | Semester 8 calendar dates are unknown, so phases S8-1 to S8-3 carry relative weeks only; convert to dates when the calendar is published | Start of Semester 8 |
+| 4 | ~~Semester 8 calendar dates are unknown~~ RESOLVED 16 Dec 2026: window 14 Dec 2026 – 12 Mar 2027 (Amizone registration); S8-1 to S8-3 dated in Table 5. Still unknown: review, upload and viva dates (CLAUDE.md §12) | — |
 | 5 | Guide's decision on whether early implementation work may be reported in the Minor Project WPR track | Before WPR 12 |
 
 ## 10. Publication merge plan `[CONFIRMED — Rohit, 25 Aug 2026; guide-approved]`
