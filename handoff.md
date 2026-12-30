@@ -6,6 +6,10 @@ Read CLAUDE.md first; this file is the fast-moving state on top of it.
 
 ---
 
+**Update 30 Dec 2026:** WPR 1 uploaded (locked). A5 launched on Kaggle in W2 (Rohit); results not yet in the
+repo. WPR 2 rendered. Next: fetch `results_a5_s9.zip` / `results_a5_s10.zip`, merge (17 Oct START HERE steps 2–4),
+then WPR 3 from that work.
+
 ## SEMESTER 8 STARTED — SYNOPSIS, MAJOR WPR TRACK, STATUS `[16 Dec 2026]` — START HERE
 
 **Goal:** Rohit's three asks on 16 Dec 2026: (1) fill the Sem 8 synopsis form ("synopsis format December

@@ -158,7 +158,7 @@ The hard Semester 7 commitment is **B0 and B1** — environment, data, split, re
 | B5 | 21–27 Sep | Grad-CAM galleries; cross-generator GenImage evaluation, both preprocessing conditions | `figures/gradcam/`, `results/crossgen.csv` | DONE 15 Oct 2026 via §7a A4 (G4 passed; date lapsed) |
 | B6 | 28 Sep–4 Oct | Ablations (augmentation, resolution); buffer for reruns | Ablation rows in `runs.csv` | superseded by §7a A5 — PREPARED 15 Oct 2026 (configs, notebooks, real time budget); Kaggle launch pending (Rohit) |
 | B7 | 5–9 Oct | Consolidation only — result tables and figures generated from the CSVs. Deliberately light: this is Semester 7 guide-review week for the paper | `results/tables/`, `figures/` | DONE 15 Oct 2026 via §7a A6 (G6 passed; date lapsed) |
-| S8-1 | W2–W3: 21 Dec 2026 – 3 Jan 2027 (dated 16 Dec 2026) | Re-verification runs; any ablations not finished (= A5) | Updated `runs.csv` | Health checks re-run 16 Dec 2026, all pass; A5 PREPARED, launch pending (Rohit) |
+| S8-1 | W2–W3: 21 Dec 2026 – 3 Jan 2027 (dated 16 Dec 2026) | Re-verification runs; any ablations not finished (= A5) | Updated `runs.csv` | Health checks re-run 16 Dec 2026, all pass; A5 LAUNCHED on Kaggle in W2 (Rohit, confirmed 30 Dec 2026); results not yet merged, G5 open |
 | S8-2 | done before the window | Paper 2 draft following the Karki et al. schema (= §10 phase P1; feeds both the major report and the merged publication) | Paper 2 sections | DRAFT v1 17 Oct 2026 (`sem8_major/paper2/`; Table 9 pending A5) |
 | S8-3 | W4–W13: 4 Jan – 12 Mar 2027 (dated 16 Dec 2026) | Major project report, viva and demo preparation, week by week as in the synopsis schedule (Table 2) and `sem8_major/wpr/weeks.py` | Report DOCX → PDF | NOT STARTED |
 

@@ -18,7 +18,7 @@ N_WEEKS = 13                        # W1-W12 Monday-Sunday; W13 = Mon 8 - Fri 12
 
 # Week numbers whose PDF has been uploaded to Amizone. make_wpr.py never re-renders these: a
 # submitted PDF is never overwritten (CLAUDE.md section 8). Add a week the day it is uploaded.
-SUBMITTED = set()
+SUBMITTED = {1}                     # WPR 1 uploaded (Rohit, confirmed 30 Dec 2026)
 
 TITLE = ("Deep Learning for AI-Generated Image Detection: A Review of CNN, Vision Transformer, "
          "and Explainable Approaches")
@@ -80,8 +80,33 @@ WEEKS = [
             "report and the presentation; the research paper follows the report."
         ),
     },
-    {"n": 2, "target": "Launch the three ResNet50 ablation runs on Kaggle (augmentation off; input "
-                       "resolution 64 and 128 pixels)."},
+    {
+        "n": 2,
+        "target": "Launch the three ResNet50 ablation runs on Kaggle (augmentation off; input "
+                  "resolution 64 and 128 pixels).",
+        # Source: Rohit confirmed on 30 Dec 2026 that the ablation runs were launched on Kaggle
+        # during 21-27 Dec; no result had been merged into the repo by then (runs.csv: 13 rows).
+        "rows": {
+            "Experimental work (give %)": "About 85%: training matrix (10 runs + 3 repeats), "
+                                          "cross-generator evaluation and Grad-CAM galleries done "
+                                          "(August–October 2026; ViT maps partly empty); "
+                                          "3 ablation runs launched on Kaggle, results awaited",
+        },
+        "work_done": (
+            "The three ablation runs planned for this week were launched on Kaggle. Each repeats "
+            "the main ResNet50 fine-tuning run with exactly one setting changed: data augmentation "
+            "switched off, input resolution of 64 pixels, and input resolution of 128 pixels. The "
+            "data split, random seed, optimiser, learning rate and stopping rule are the same as in "
+            "the main run, so each run differs from it in one setting only. The runs use the two "
+            "session notebooks prepared earlier, one for the "
+            "augmentation run and one for the two resolution runs, and each run has its own time "
+            "limit so that it stops cleanly and keeps its best checkpoint instead of being cut off "
+            "by the Kaggle session limit. The results had not been brought back into the project "
+            "repository by the end of the week, so no ablation results are reported here. Merging "
+            "them, regenerating the result tables and figures, and preparing a results summary for "
+            "the guide are planned for Week 3."
+        ),
+    },
     {"n": 3, "target": "Merge the ablation results, regenerate the result tables and figures, and "
                        "prepare a results summary for the guide."},
     {"n": 4, "target": "Review the results with the guide and settle the open decisions (Grad-CAM "
