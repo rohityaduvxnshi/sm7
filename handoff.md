@@ -15,16 +15,19 @@ prepare a results summary for the guide. The merge waits for two Kaggle download
 - **A5:** launched in W2 (Rohit). No result is on this laptop (`runs.csv` 13 rows); whether the runs finished is not
   known here. The whole merge path was rehearsed on synthetic rows in throwaway clones.
 - **Results summary for the guide:** `sem8_major/submission/pdf/G148_Sem8_ResultsSummary_v1.pdf`, 3 pages. Builder:
-  `submission/build/results_summary/make_summary.py`. It reads every number from the tables, refuses to overwrite an
+  `submission/build/results_summary/make_summary.py`. It reads every result number from the tables, refuses to overwrite an
   existing version, stops above 3 pages, and grows an ablation table once `t6_ablations.csv` exists. Its four
   suggestions and "needed by" weeks are a draft, not a team decision, until Rohit confirms them (`decisions()`).
 - **ViT Grad-CAM (CLAUDE.md item 23):** the seven empty maps come from the final block, where the sum before
   Grad-CAM's ReLU is negative at all 196 patches; at the eleven earlier blocks no map is empty. Why it is negative
   was not examined, and the earlier-block maps were tested only for not being empty.
 - **Paper 2 draft revised:** ViT input normalisation and resize filter disclosed (§3.2, §5.2, §5.7), the empty maps
-  (§3.8, §4.4, §5.6), licence and CIFAR-10 citation, contributions back to `[UNKNOWN]`, ablation text current.
-- **Review before the commit:** 9 agents (six lenses, three verifiers); 65 findings, 48 confirmed and applied, 15
-  duplicates, 2 refuted; every number recomputed from the logs, none wrong; the sign check reran byte-identically.
+  (§3.8, §4.4, §5.6), licence terms stated (the CIFAR-10 reference entry waits for P4), contributions still `[UNKNOWN]`
+  (the Semester 7 joint-work statement does not cover the code and the runs), ablation text current. Four citations
+  corrected against the papers' own text (C01, C24, C44, C63; CLAUDE.md item 26).
+- **Reviewed twice:** 9 agents before the commit (65 findings: 48 confirmed and applied, 15 duplicates, 2 refuted) and 4
+  fresh checkers on the committed state (26 points, all applied). Every result number was recomputed from the logs and
+  none was wrong; the sign check reran byte-identically; the merge block below was run on synthetic archives, also with one missing.
 
 **Active files:** `sem8_major/submission/build/results_summary/`, `sem8_major/code/gradcam_sign_check.py`,
 `sem8_major/results/gradcam_sign_check.csv`, `sem8_major/figures/gradcam_vit_layer_check.png`,
@@ -63,7 +66,7 @@ interpolation as 1.0.28; the empty ViT maps are traced to the final block (above
     IN=C:/Users/rohit/AppData/Local/Temp/a5in; cd $S
     mkdir -p $IN/s9 $IN/s10; unzip -q $DL/results_a5_s9.zip -d $IN/s9; unzip -q $DL/results_a5_s10.zip -d $IN/s10
     find $IN -name sm7 -prune -o -name runs.csv -exec cat {} +       # look before merging
-    for n in 9 10; do "$PY" code/merge_runs.py "$(find $IN/s$n -name sm7 -prune -o -name runs.csv -print)" || break; done
+    for n in 9 10; do "$PY" code/merge_runs.py "$(find $IN/s$n -name sm7 -prune -o -name runs.csv -print)"; done
     for id in $(cut -d, -f1 results/runs.csv | tail -n +2); do [ -d results/$id ] || \
       cp -r "$(find $IN -name sm7 -prune -o -type d -name $id -print)" results/; done
     "$PY" code/make_tables.py && "$PY" code/make_figures.py && git -C $R status --short
@@ -72,7 +75,8 @@ interpolation as 1.0.28; the empty ViT maps are traced to the final block (above
   0.50; `best.pt` not staged. **Gate G5:** t6's `varied` column shows one factor per ablation; disclose any
   `stop_reason=time_budget` and any `torch_version` that differs from the baseline.
 - Then the hand edits in `paper2/README.md` item 9, `build_paper.py`, `check_numbers.py`; raise `VERSION` if the guide
-  has v1 and build the summary; repeat G6 on a clean clone at a short path; update the governing documents.
+  has v1 and build the summary; commit, then repeat G6 on a clean clone at a short path (a clone holds only what is
+  committed; t6 must be written there); update the governing documents.
 - **WPR 3** (week of 28 Dec – 3 Jan, due Wed 6 Jan): write it after the week ends. Done on 31 Dec: results summary for
   the guide; the empty ViT heat maps traced; timm and licence checks; Paper 2 draft revised; merge rehearsed.
 
@@ -162,7 +166,7 @@ blue back cover. After editing any `chapters/*.md`, run `build_report.ps1`.
 
 ---
 
-## START HERE as written 17 Oct 2026 — superseded 31 Dec 2026, except its session-start checklist, its facts list (two facts corrected in the 31 Dec block) and the P2 step
+## START HERE as written 17 Oct 2026 — superseded 31 Dec 2026, except its session-start checklist, its facts list (two facts corrected in the 31 Dec block), step 3 (P2 gate; its CIFAKE licence point is settled, its ViT point moved to the W4 guide meeting) and step 4 (Rohit's rewrite)
 
 **State in one line:** A1–A4 done and gated (G1–G4); A6 done, G6 passed; **P1 draft v1 written and reviewed**
 (`sem8_major/paper2/paper2_draft_v1.md`, assembled from `paper2/sections/*.md`); A5 prepared, not launched;

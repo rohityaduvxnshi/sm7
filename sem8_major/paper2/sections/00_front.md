@@ -4,7 +4,7 @@
 
 Rohit Yadav, Vishal, Hardik Mehlawat — Amity School of Engineering and Technology, Amity University Uttar Pradesh. Guide: Dr. Richa Gupta.
 
-*[Working title. Author order, the guide's designation and the shape of the merged publication are open items 4, 11 and 19 in CLAUDE.md and are decided at the P2 gate, not here.]*
+*[Working title. Author order, the guide's designation (CLAUDE.md item 11) and the shape of the merged publication (item 19) are decided at the P2 gate, not here.]*
 
 ## Abstract
 

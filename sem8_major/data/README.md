@@ -21,8 +21,8 @@ data/
     ├── midjourney/{real,fake}/
     ├── adm/{real,fake}/
     ├── biggan/{real,fake}/
-    └── vqdm/{real,fake}/          1,000 images per generator in the release used (500 real, 500
-                                   generated; the plan's 2,000-3,000 were not available); the real
+    └── vqdm/{real,fake}/          1,000 images per generator: only the release's `val` split was used
+                                   (500 real, 500 generated) instead of the planned 2,000-3,000; the real
                                    half comes from GenImage's paired ImageNet real images
 ```
 

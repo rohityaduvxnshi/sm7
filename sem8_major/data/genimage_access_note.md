@@ -53,7 +53,7 @@ Wukong is SD-derived and outside the plan's four).
 ## Resolved at the A4 run (15 Oct 2026; `results/genimage_verification.csv`)
 
 - Per-generator counts: every `val` split holds 500 `ai` + 500 `nature`, so each cross-generator
-  cell scores 1,000 images (the plan's 2,000–3,000 target was not available in this release).
+  cell scores 1,000 images (the plan's 2,000–3,000 would have needed the `train` split too, which was not used).
   Seven generator folders are present (BigGAN, VQDM, SD v1.5, Wukong, ADM, GLIDE, Midjourney);
   there is no SD v1.4 folder. The four target generators are all present.
 - Real-image provenance: `nature` files are ImageNet-style JPEGs (typically 500×375 / 375×500);

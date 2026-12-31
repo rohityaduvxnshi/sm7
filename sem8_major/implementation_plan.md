@@ -815,7 +815,7 @@ is authoritative.
 | # | Item | Blocks |
 |---|---|---|
 | D1 | Code transport — default: private GitHub + Kaggle Secrets PAT, applies unless Rohit objects by 22 Aug | A2 onward |
-| D2 | Role split — RESOLVED 20 Oct 2026: joint work on every work package (CLAUDE.md item 4) | — |
+| D2 | Role split — RESOLVED 20 Oct 2026 for the Semester 7 review packages only: joint work (CLAUDE.md item 4); for this track not stated yet (`paper2/README.md` item 4) | Per-member claims about this track |
 | D3 | Early code work in the Minor WPR track — RESOLVED 20 Oct 2026: Minor WPRs stay literature-only (CLAUDE.md item 22) | — |
 | D4 | Browser-side Kaggle actions: enabling GPU/Internet, launching sessions, downloading outputs | A2–A5 |
 
@@ -840,7 +840,7 @@ Concrete form of the CLAUDE.md §6 rules:
 6. **Paper 1 firewall.** No result, figure or number from this track appears in Paper 1 or in any Semester 7 report section. Results live under `sem8_major/results/` only.
 7. **WPR question for the guide.** Semester 7 WPRs are the Minor Project track and cover literature work. Whether the early code work may be reported in the Minor track is the guide's decision — under acceleration (§7a) this applies to **every** remaining Minor WPR (5–12), not just WPR 12. Ask before writing it into any of them. If the answer is no, the work is still recorded here and carries into the Major Project WPR track.
 8. **Git.** Done 20 Aug 2026 (initial commit `0d7fa93`, private remote `rohityaduvxnshi/sm7`): `sem8_major/data/` and checkpoint files are gitignored, so config and split changes are traceable.
-9. Role assignment is deliberately absent from this plan. Open item 4 was resolved on 20 Oct 2026: the three members work jointly on every work package.
+9. Role assignment is deliberately absent from this plan. The 20 Oct 2026 decision (joint work, CLAUDE.md item 4) covers the Semester 7 review packages only; contributions to this track are still to be stated by the three members (`paper2/README.md` item 4).
 
 ## 9. Open points
 
@@ -848,7 +848,7 @@ Concrete form of the CLAUDE.md §6 rules:
 |---|---|---|
 | 1 | GenImage access path — RESOLVED 18 Aug 2026, see `data/genimage_access_note.md`: primary route (updated the same day) is the Kaggle-native `yangsangtai/tiny-genimage` (8.35 GB, all four target generators, CC-BY-NC-SA-4.0; the Hugging Face Tiny-GenImage parquet is a mirror of it), fallback is the official Google Drive release; per-generator counts verified 15 Oct 2026 at the A4 run (500 real / 500 fake per generator in `val`, so 1,000 images per cell rather than the planned 2,000–3,000); real-image provenance (paired ImageNet) rests on the GenImage paper, files consistent (JPEG, ~500×375) | — |
 | 2 | Kaggle GPU quota — RESOLVED 20 Aug 2026: 30 h GPU + 20 h TPU per week, confirmed from the account quota page | — |
-| 3 | ~~Role split~~ RESOLVED 20 Oct 2026: joint work on every work package (CLAUDE.md item 4) | — |
+| 3 | Role split — RESOLVED 20 Oct 2026 for the Semester 7 review packages only: joint work (CLAUDE.md item 4); for this track still to be stated by the three members (`paper2/README.md` item 4) | P2 |
 | 4 | ~~Semester 8 calendar dates are unknown~~ RESOLVED 16 Dec 2026: window 14 Dec 2026 – 12 Mar 2027 (Amizone registration); S8-1 to S8-3 dated in Table 5. Still unknown: review, upload and viva dates (CLAUDE.md §12) | — |
 | 5 | ~~Early implementation work in the Minor WPR track~~ RESOLVED 20 Oct 2026: WPRs stay literature-only (CLAUDE.md item 22) | — |
 

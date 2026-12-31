@@ -4,10 +4,12 @@
     python make_summary.py --tables DIR --out FILE.pdf      layout test on other tables
 
 Every result number is read from sem8_major/results/tables/*.csv (written by code/make_tables.py),
-results/gradcam_sign_check.csv or the committed data split; none is typed here. Every number in the
-finished PDF must then be one that facts() read or one listed in NOT_RESULTS, or the build stops. The
-ablation block says the results are not in the tables yet until t6_ablations.csv exists, and fills
-itself in afterwards, also when only some of the three runs are there.
+results/gradcam_sign_check.csv or the committed data split; none is typed here. The build then stops on
+a number that is neither a value facts() read nor listed in NOT_RESULTS. It does not catch a known value
+in the wrong sentence, an integer up to 10, a date, a year or a number joined to letters (v1.4): check
+changed sentences against the tables by eye. The ablation block says the results are not in the tables
+yet until t6_ablations.csv exists, and fills itself in afterwards, also when only some of the three runs
+are there.
 
 Edit the wording in body() and decisions(). An existing PDF is never overwritten (CLAUDE.md section 8:
 keep every version): raise VERSION, or delete the file first if nobody has been given it.
@@ -43,7 +45,7 @@ GENERATORS = [("midjourney", "Midjourney"), ("adm", "ADM"), ("biggan", "BigGAN")
 NOT_RESULTS = {"148": "group number", "2009": "year of the CIFAR-10 report", "50": "guessing, in %",
                "0.5": "guessing (AUC); mean and std the ViT weights expect", "32": "CIFAKE image size",
                "224": "input size", "64": "ablation input", "128": "ablation input",
-               "15": "Week 10 starts on 15 February (wpr/weeks.py)"}
+               "15": "Week 10 starts on 15 February (wpr/weeks.py); ETMN100 similarity limit, in %"}
 
 
 def read(path):
@@ -168,9 +170,10 @@ def decisions(f):
          "(a), using CIFAKE-style images, plus a few images from an unseen generator to show the "
          "limitation openly.", "Week 4"),
         ("<b>Rules for the ETMJ100 report.</b> The team does not have the Semester 8 guidelines yet.",
-         "Needed: report format and page limit; plagiarism limit (10% in Semester 7); dates of the progress "
-         "review, the report upload and the viva; whether an offer letter, a project diary and a statement "
-         "on the use of AI tools are required; form and signatures of the weekly reports.",
+         "Needed: report format and page limit; plagiarism limit (Semester 7: 15% in the guidelines, 10% "
+         "asked of the team); dates of the progress review, the report upload and the viva; whether an offer "
+         "letter, a project diary and a statement on the use of AI tools are required; form and signatures "
+         "of the weekly reports.",
          "Until then, the Semester 7 (ETMN100) rules are followed.", "Week 5"),
     ]
 
@@ -382,8 +385,8 @@ def verify(out, f):
                  if kind == "version" or check_numbers.fmt(Decimal(tok)) not in known]
     if problems:
         raise SystemExit(f"{out}:\n  " + "\n  ".join(problems))
-    print(f"{pages} pages, {out.stat().st_size // 1024} KB, text selectable, fonts embedded, every number read by "
-          "facts() or listed in NOT_RESULTS")
+    print(f"{pages} pages, {out.stat().st_size // 1024} KB, text selectable, fonts embedded, no unknown number "
+          "(what this misses: see the docstring)")
 
 
 def main():
