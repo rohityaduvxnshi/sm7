@@ -81,6 +81,13 @@ def _read_csv(path):
 def load_runs(results):
     """(all runs.csv rows, canonical rows in paper order). Fails loudly per plan 7a A6."""
     runs = _read_csv(results / "runs.csv")
+    # smoke runs write their folder here and their row to smoke_runs.csv, so they are not orphans
+    orphans = sorted(p.parent.name for p in results.glob("*/config_used.yaml")
+                     if p.parent.name not in set(runs["run_id"])
+                     and not yaml.safe_load(p.read_text(encoding="utf-8")).get("smoke_subset"))
+    if orphans:
+        raise SystemExit(f"run folder(s) without a runs.csv row: {orphans} - a crashed run (remove the folder) "
+                         "or a lost row (merge that session's runs.csv)")
     ids = read_manifest(results / "canonical_runs.txt")
     missing = sorted(set(ids) - set(runs["run_id"]))
     if missing:

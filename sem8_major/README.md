@@ -11,6 +11,7 @@ code/       pipeline: data.py, models.py, train.py, eval.py, gradcam.py, merge_r
             drivers: run_session.py (A3/A5 sessions), calibrate.py + record_env.py (A2),
             run_crossgen.py + make_galleries.py (A4), vram_probe.py (Victus probe, withdrawn)
             consolidation (A6): make_tables.py -> results/tables/, make_figures.py -> figures/
+            diagnosis: gradcam_sign_check.py (why ViT Grad-CAM maps are empty; needs checkpoints)
 configs/    one YAML per experiment, <model>_<mode>.yaml; template.yaml documents every field
 data/       dataset root — images gitignored (the split CSV and notes are committed); on Kaggle the datasets attach natively
 results/    runs.csv (one row per run) + results/<run_id>/ per-run artefacts; crossgen.csv;
@@ -23,6 +24,8 @@ wpr/        Semester 8 (Major Project) weekly progress reports: weeks.py (data) 
             wpr_cumulative.md
 submission/ Semester 8 documents: templates/ (forms as supplied), build/ (builders), source_docx/, pdf/
             - synopsis: build/synopsis/build.ps1 -> G148_Sem8_Synopsis.docx/.pdf
+            - results summary for the guide: build/results_summary/make_summary.py ->
+              G148_Sem8_ResultsSummary_v<N>.pdf (numbers read from results/tables/)
 ```
 
 **Paper 1 firewall:** no number produced in this directory enters the Semester 7 review paper.

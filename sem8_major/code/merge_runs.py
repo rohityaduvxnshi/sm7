@@ -15,7 +15,8 @@ import sys
 from pathlib import Path
 
 KEYS = {"runs": ("run_id",), "crossgen": ("run_id", "generator", "condition")}
-DEFAULT_TARGET = {"runs": "results/runs.csv", "crossgen": "results/crossgen.csv"}
+RESULTS = Path(__file__).resolve().parents[1] / "results"      # not relative to the current folder
+DEFAULT_TARGET = {"runs": RESULTS / "runs.csv", "crossgen": RESULTS / "crossgen.csv"}
 
 
 def _read(path):

@@ -4,7 +4,7 @@
 
 This document is the build plan for the experimental work behind Paper 2 (the implementation paper) and the Semester 8 major project report. It covers environment, data, the experiment matrix, training defaults, the results pipeline, and a dated build schedule.
 
-Status: `[CONFIRMED]` — written 18 August 2026 in response to Dr. Richa Gupta's instruction of 15 August 2026 that implementation code preparation begins now, during Semester 7, rather than at the start of Semester 8 (see CLAUDE.md §3 amendment and §13 Track B). This session produces the plan and the repository skeleton only. No training code is written yet, and no experiment has been run. *(Status line as written 18 Aug 2026; superseded by §7a — as of 15 Oct 2026 A1–A4 and A6 are complete with gates G1–G4 and G6 passed (13 rows in `results/runs.csv`, 80 in `crossgen.csv`, every Paper 2 table and figure generated under `results/tables/` and `figures/`), A5 is prepared and awaits its Kaggle launch, P1 draft v1 was written and adversarially reviewed on 17 Oct 2026 (`sem8_major/paper2/`), and P2 is next.)*
+Status: `[CONFIRMED]` — written 18 August 2026 in response to Dr. Richa Gupta's instruction of 15 August 2026 that implementation code preparation begins now, during Semester 7, rather than at the start of Semester 8 (see CLAUDE.md §3 amendment and §13 Track B). This session produces the plan and the repository skeleton only. No training code is written yet, and no experiment has been run. *(Status line as written 18 Aug 2026; superseded by §7a — as of 15 Oct 2026 A1–A4 and A6 are complete with gates G1–G4 and G6 passed (13 rows in `results/runs.csv`, 80 in `crossgen.csv`, every Paper 2 table and figure generated under `results/tables/` and `figures/`), A5 was launched on Kaggle 21–27 Dec 2026 and its results are not merged yet, P1 draft v1 was written and adversarially reviewed on 17 Oct 2026 and revised on 31 Dec 2026 (`sem8_major/paper2/`), and P2 is next.)*
 
 **Integrity statement:** no number produced by any run described here goes into Paper 1. Paper 1 is a review, it was submitted for the department plagiarism check on 15 August 2026, and it stays result-free. Everything generated under `sem8_major/results/` belongs to Paper 2 and the major project report.
 
@@ -142,7 +142,7 @@ Cross-generator evaluations append one row per (checkpoint, generator, condition
 
 ## 7. Build schedule
 
-Weeks run Monday–Sunday. Table 5 gives the Semester 7 portion with exact 2026 dates; Semester 8 calendar dates are unknown, so those phases are listed as relative weeks only.
+Weeks run Monday–Sunday. Table 5 gives the Semester 7 portion with exact 2026 dates; the Semester 8 rows were dated on 16 Dec 2026.
 
 The hard Semester 7 commitment is **B0 and B1** — environment, data, split, results schema, and one working end-to-end run. That is what the guide asked for. B2 onward is planned work that may slip into Semester 8 without damaging anything, because Semester 7's graded deliverable is still the review paper.
 
@@ -156,10 +156,10 @@ The hard Semester 7 commitment is **B0 and B1** — environment, data, split, re
 | B3 | 7–13 Sep | EfficientNet-B0 + VGG19, both modes (runs 5–8) | 4 rows + 4 artefact dirs | DONE 23–25 Aug (A3 sessions 3–5) |
 | B4 | 14–20 Sep | ViT-B/16, both modes (runs 9–10); 10-run matrix complete | 2 rows + 2 artefact dirs | DONE 23–26 Aug (A3 sessions 3 and 6); matrix closed 26 Aug, reruns 26 Aug–4 Sep (§10) |
 | B5 | 21–27 Sep | Grad-CAM galleries; cross-generator GenImage evaluation, both preprocessing conditions | `figures/gradcam/`, `results/crossgen.csv` | DONE 15 Oct 2026 via §7a A4 (G4 passed; date lapsed) |
-| B6 | 28 Sep–4 Oct | Ablations (augmentation, resolution); buffer for reruns | Ablation rows in `runs.csv` | superseded by §7a A5 — PREPARED 15 Oct 2026 (configs, notebooks, real time budget); Kaggle launch pending (Rohit) |
+| B6 | 28 Sep–4 Oct | Ablations (augmentation, resolution); buffer for reruns | Ablation rows in `runs.csv` | superseded by §7a A5 — PREPARED 15 Oct 2026 (configs, notebooks, real time budget); LAUNCHED on Kaggle 21–27 Dec 2026 (Rohit, confirmed 30 Dec); results not merged, G5 open |
 | B7 | 5–9 Oct | Consolidation only — result tables and figures generated from the CSVs. Deliberately light: this is Semester 7 guide-review week for the paper | `results/tables/`, `figures/` | DONE 15 Oct 2026 via §7a A6 (G6 passed; date lapsed) |
 | S8-1 | W2–W3: 21 Dec 2026 – 3 Jan 2027 (dated 16 Dec 2026) | Re-verification runs; any ablations not finished (= A5) | Updated `runs.csv` | Health checks re-run 16 Dec 2026, all pass; A5 LAUNCHED on Kaggle in W2 (Rohit, confirmed 30 Dec 2026); results not yet merged, G5 open |
-| S8-2 | done before the window | Paper 2 draft following the Karki et al. schema (= §10 phase P1; feeds both the major report and the merged publication) | Paper 2 sections | DRAFT v1 17 Oct 2026 (`sem8_major/paper2/`; Table 9 pending A5) |
+| S8-2 | done before the window | Paper 2 draft following the Karki et al. schema (= §10 phase P1; feeds both the major report and the merged publication) | Paper 2 sections | DRAFT v1 17 Oct 2026, revised 31 Dec 2026 (`sem8_major/paper2/`; Table 9 pending A5) |
 | S8-3 | W4–W13: 4 Jan – 12 Mar 2027 (dated 16 Dec 2026) | Major project report, viva and demo preparation, week by week as in the synopsis schedule (Table 2) and `sem8_major/wpr/weeks.py` | Report DOCX → PDF | NOT STARTED |
 
 **Semester 8 calendar `[CONFIRMED — Amizone registration, 16 Dec 2026]`:** Major Project ETMJ100, 14 Dec 2026 – 12 Mar 2027 (89 days, 13 weeks; W1 = 14–20 Dec, W13 = Mon 8 – Fri 12 Mar). The synopsis (`sem8_major/submission/`) carries the week chart; WPRs are generated from `sem8_major/wpr/`.
@@ -756,7 +756,7 @@ Write the three ablation YAMLs (`resnet50_ft_noaug.yaml`, `resnet50_ft_res64.yam
 `resnet50_ft_res128.yaml`) — they do not exist yet — then three short runs, same pipeline,
 same round-trip. **Gate G5:** 3 coherent rows + artefact dirs merged into the repo.
 
-**Status (15 Oct 2026): PREPARED, launch pending (Rohit).** The three configs exist, each the
+**Status: PREPARED 15 Oct 2026; LAUNCHED on Kaggle 21–27 Dec 2026 (Rohit, confirmed 30 Dec); results not merged, G5 open.** The three configs exist, each the
 canonical `resnet50_ft_e50.yaml` recipe (50-epoch ceiling) with exactly one factor changed plus a
 `tag` (`noaug` / `res64` / `res128`) that `train.py` now puts into the run id. The time budget is
 real: `run_session.py` forwards `--time-budget-min` and the guard no longer fires after the final
@@ -806,7 +806,8 @@ and Linux check out the same bytes). **Known limitation for P1 (CLAUDE.md open i
 ViT-B/16 Grad-CAM gallery from A4 has an empty heat map on about half its panels (Grad-CAM at
 `blocks[-1].norm1` produced a zero map), so the ViT row of F5 is not comparable with the CNN rows;
 the caption must say so, and an attention-based alternative would be a new technique and a new
-Kaggle session. Where any status paragraph in this plan and `results/tables/` disagree, the table
+Kaggle session *(31 Dec 2026: only the final block fails; redrawing one block earlier keeps the
+method, and neither option needs a Kaggle session with the present checkpoint — CLAUDE.md item 23)*. Where any status paragraph in this plan and `results/tables/` disagree, the table
 is authoritative.
 
 ### Decisions/dependencies on Rohit under acceleration
@@ -814,8 +815,8 @@ is authoritative.
 | # | Item | Blocks |
 |---|---|---|
 | D1 | Code transport — default: private GitHub + Kaggle Secrets PAT, applies unless Rohit objects by 22 Aug | A2 onward |
-| D2 | Role split (CLAUDE.md item 4) — required before per-member task claims in any WPR | WPR content only |
-| D3 | Guide's answer on early code work appearing in the Minor WPR track — now covers ANY Minor WPR (5–12), not just WPR 12 | Any Minor WPR mentioning Track B |
+| D2 | Role split — RESOLVED 20 Oct 2026: joint work on every work package (CLAUDE.md item 4) | — |
+| D3 | Early code work in the Minor WPR track — RESOLVED 20 Oct 2026: Minor WPRs stay literature-only (CLAUDE.md item 22) | — |
 | D4 | Browser-side Kaggle actions: enabling GPU/Internet, launching sessions, downloading outputs | A2–A5 |
 
 ### What acceleration does NOT change
@@ -839,7 +840,7 @@ Concrete form of the CLAUDE.md §6 rules:
 6. **Paper 1 firewall.** No result, figure or number from this track appears in Paper 1 or in any Semester 7 report section. Results live under `sem8_major/results/` only.
 7. **WPR question for the guide.** Semester 7 WPRs are the Minor Project track and cover literature work. Whether the early code work may be reported in the Minor track is the guide's decision — under acceleration (§7a) this applies to **every** remaining Minor WPR (5–12), not just WPR 12. Ask before writing it into any of them. If the answer is no, the work is still recorded here and carries into the Major Project WPR track.
 8. **Git.** Done 20 Aug 2026 (initial commit `0d7fa93`, private remote `rohityaduvxnshi/sm7`): `sem8_major/data/` and checkpoint files are gitignored, so config and split changes are traceable.
-9. Role assignment is deliberately absent from this plan. Open item 4 (role split between the three team members) is unresolved, and tasks are not assigned to individuals until Rohit defines it.
+9. Role assignment is deliberately absent from this plan. Open item 4 was resolved on 20 Oct 2026: the three members work jointly on every work package.
 
 ## 9. Open points
 
@@ -847,9 +848,9 @@ Concrete form of the CLAUDE.md §6 rules:
 |---|---|---|
 | 1 | GenImage access path — RESOLVED 18 Aug 2026, see `data/genimage_access_note.md`: primary route (updated the same day) is the Kaggle-native `yangsangtai/tiny-genimage` (8.35 GB, all four target generators, CC-BY-NC-SA-4.0; the Hugging Face Tiny-GenImage parquet is a mirror of it), fallback is the official Google Drive release; per-generator counts verified 15 Oct 2026 at the A4 run (500 real / 500 fake per generator in `val`, so 1,000 images per cell rather than the planned 2,000–3,000); real-image provenance (paired ImageNet) rests on the GenImage paper, files consistent (JPEG, ~500×375) | — |
 | 2 | Kaggle GPU quota — RESOLVED 20 Aug 2026: 30 h GPU + 20 h TPU per week, confirmed from the account quota page | — |
-| 3 | Role split between Rohit, Vishal and Hardik (CLAUDE.md open item 4) — no task in this plan is assigned until it is settled | Before B2 |
+| 3 | ~~Role split~~ RESOLVED 20 Oct 2026: joint work on every work package (CLAUDE.md item 4) | — |
 | 4 | ~~Semester 8 calendar dates are unknown~~ RESOLVED 16 Dec 2026: window 14 Dec 2026 – 12 Mar 2027 (Amizone registration); S8-1 to S8-3 dated in Table 5. Still unknown: review, upload and viva dates (CLAUDE.md §12) | — |
-| 5 | Guide's decision on whether early implementation work may be reported in the Minor Project WPR track | Before WPR 12 |
+| 5 | ~~Early implementation work in the Minor WPR track~~ RESOLVED 20 Oct 2026: WPRs stay literature-only (CLAUDE.md item 22) | — |
 
 ## 10. Publication merge plan `[CONFIRMED — Rohit, 25 Aug 2026; guide-approved]`
 
@@ -995,7 +996,7 @@ outputs, so no transfer is needed (the complete 2.2 GB pile also sits on the old
 
 | Phase | Content |
 |---|---|
-| P1 | **Paper 2 draft** (was S8-2, unchanged in content): full experimental paper per the Karki et al. schema; every number generated from `runs.csv`/`crossgen.csv` by the A6 scripts, never hand-transcribed. Feeds the Sem 8 major report and the merge. **Status: draft v1 written and adversarially reviewed 17 Oct 2026** — `sem8_major/paper2/paper2_draft_v1.md`, assembled by `paper2/build_paper.py` from `paper2/sections/*.md` with the tables inserted from `results/tables/` and every prose number audited by `paper2/check_numbers.py`; Table 9 (ablations) is a PENDING block until A5 lands; the 70-agent review's two factual catches (Figure 3 caption; "both differences favour the ViT") are fixed; draft-specific open items in `paper2/README.md`. |
+| P1 | **Paper 2 draft** (was S8-2, unchanged in content): full experimental paper per the Karki et al. schema; every number generated from `runs.csv`/`crossgen.csv` by the A6 scripts, never hand-transcribed. Feeds the Sem 8 major report and the merge. **Status: draft v1 written and adversarially reviewed 17 Oct 2026; revised 31 Dec 2026 (ViT input normalisation, the empty ViT maps, CIFAKE licence)** — `sem8_major/paper2/paper2_draft_v1.md`, assembled by `paper2/build_paper.py` from `paper2/sections/*.md` with the tables inserted from `results/tables/` and every prose number audited by `paper2/check_numbers.py`; Table 9 (ablations) is a PENDING block until A5 lands; the 70-agent review's two factual catches (Figure 3 caption; "both differences favour the ViT") are fixed; draft-specific open items in `paper2/README.md`. |
 | P2 | **Shape + venue gate**, with the guide, in one sitting: (a) merged-paper shape — hybrid review+experiment (review survives as condensed taxonomy + 48-study table + gap analysis; ~12–14k words; needs a length-tolerant venue) vs experimental paper with deep related work (review compressed to 2–3 pages; 48-row table trimmed or moved to supplementary); (b) venue (CLAUDE.md open item 5); (c) authorship order; (d) AI-assistance disclosure requirement (CLAUDE.md open item 18). The shape decision is deliberately deferred to here — Rohit, 25 Aug: decide from how the results turn out. |
 | P3 | **Content map**: Paper 1 §§0–8 × Paper 2 sections → merged outline, keep/condense/drop per block, with an explicit dedupe list. Known duplications to resolve: CIFAKE/GenImage described in both papers (once, in Methods); metrics equations in both (once, in Methods); Paper 1's gap analysis rewritten from future tense into the merged paper's contributions; conclusions merged. Gate: Rohit approves the map before any prose is assembled. |
 | P4 | **Merged draft assembly** in a new top-level `publication/` directory (created then, not before): sections from the Sem 7 section files + P1's sections; reuse `sem7_minor/submission/build/build_v2.py` (citation conversion, figure/table renumbering) and the `make_docx.ps1` export path, retargeted at the merged manuscript. References = union of the C-keyed sets, trimmed to venue norms; every kept reference re-verified in `verification_log.md` fashion. |
@@ -1003,7 +1004,7 @@ outputs, so no transfer is needed (the complete 2.2 GB pile also sits on the old
 | P6 | **Venue formatting + similarity check.** Known risk, handled by disclosure: the Sem 7 report went through the department plagiarism check and the final reports are submitted to Amity — if those land in a Turnitin-style repository, the merged paper will self-match Rohit's own coursework. Standard handling is disclosure to the venue (prior coursework/thesis reuse); ask the department whether submissions are stored. Never any rewording/humanizer tool. |
 | P7 | **Guide sign-off → submission.** All portal and submission actions are Rohit's, per the execution split. |
 
-All P-phases are relative until the Semester 8 calendar is known. Risks carried openly:
+All P-phases are relative; the research paper follows the major project report (synopsis). Risks carried openly:
 venue length limit if the hybrid shape wins (mitigation: supplementary material, decided
 at P2); review staleness by submission time (a bounded literature refresh at P3 only if
 the guide asks; default is no new literature); self-similarity with Amity submissions

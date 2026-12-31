@@ -110,8 +110,8 @@ WEEKS = [
     {"n": 3, "target": "Merge the ablation results, regenerate the result tables and figures, and "
                        "prepare a results summary for the guide."},
     {"n": 4, "target": "Review the results with the guide and settle the open decisions (Grad-CAM "
-                       "method and input normalisation for the ViT, dataset licence, demonstration "
-                       "scope, report format); start the demonstration program."},
+                       "method and input normalisation for the ViT, demonstration scope, report "
+                       "format); start the demonstration program."},
     {"n": 5, "target": "Complete the demonstration program (image in; label, confidence and "
                        "Grad-CAM map out) and start the report with the introduction and "
                        "literature-summary chapters."},

@@ -6,11 +6,83 @@ Read CLAUDE.md first; this file is the fast-moving state on top of it.
 
 ---
 
+## WEEK 3 — GUIDE SUMMARY v1, EMPTY ViT MAPS TRACED, A5 STILL TO MERGE `[31 Dec 2026]` — START HERE
+
+**Goal:** the Week 3 target (`wpr/weeks.py`): merge the ablation results, regenerate the tables and figures, and
+prepare a results summary for the guide. The merge waits for two Kaggle downloads; the rest is done.
+
+**Current state**
+- **A5:** launched in W2 (Rohit). No result is on this laptop (`runs.csv` 13 rows); whether the runs finished is not
+  known here. The whole merge path was rehearsed on synthetic rows in throwaway clones.
+- **Results summary for the guide:** `sem8_major/submission/pdf/G148_Sem8_ResultsSummary_v1.pdf`, 3 pages. Builder:
+  `submission/build/results_summary/make_summary.py`. It reads every number from the tables, refuses to overwrite an
+  existing version, stops above 3 pages, and grows an ablation table once `t6_ablations.csv` exists. Its four
+  suggestions and "needed by" weeks are a draft, not a team decision, until Rohit confirms them (`decisions()`).
+- **ViT Grad-CAM (CLAUDE.md item 23):** the seven empty maps come from the final block, where the sum before
+  Grad-CAM's ReLU is negative at all 196 patches; at the eleven earlier blocks no map is empty. Why it is negative
+  was not examined, and the earlier-block maps were tested only for not being empty.
+- **Paper 2 draft revised:** ViT input normalisation and resize filter disclosed (§3.2, §5.2, §5.7), the empty maps
+  (§3.8, §4.4, §5.6), licence and CIFAR-10 citation, contributions back to `[UNKNOWN]`, ablation text current.
+- **Review before the commit:** 9 agents (six lenses, three verifiers); 65 findings, 48 confirmed and applied, 15
+  duplicates, 2 refuted; every number recomputed from the logs, none wrong; the sign check reran byte-identically.
+
+**Active files:** `sem8_major/submission/build/results_summary/`, `sem8_major/code/gradcam_sign_check.py`,
+`sem8_major/results/gradcam_sign_check.csv`, `sem8_major/figures/gradcam_vit_layer_check.png`,
+`sem8_major/paper2/{sections,README.md,build_paper.py,check_numbers.py}`.
+
+**Changes it made:** the files above; `code/merge_runs.py` (default target no longer depends on the current folder);
+`code/make_tables.py` (stops on a run folder without a `runs.csv` row); `build_paper.py` (stops if Table 9 is filled
+while the prose still says "pending"); `check_numbers.py` (ablation differences, GPU totals that keep ablation time
+apart, 2027 dates); `data/README.md`, `results/README.md`, `notebooks/README.md`, `sem8_major/README.md`; the Week 4
+target without the settled licence item; CLAUDE.md §12–13; the plan. Tables t1–t5 and figures f1–f5 regenerate
+unchanged. Kaggle untouched.
+
+**Corrections to the 17 Oct facts list below:** timm 1.0.26 resolves the same default weights, mean/std and
+interpolation as 1.0.28; the empty ViT maps are traced to the final block (above).
+
+**Failed attempts / gotchas**
+- HiResCAM, a variant in the same library, is mostly negative at the final block too (six panels tried), so
+  swapping the variant does not help; the layer does.
+- `pdftotext` on this laptop writes Latin-1 unless given `-enc UTF-8`; PNG figures made an 8 MB PDF, JPEG 1 MB.
+- `pdffonts`: test the `emb` column, not any "yes" in the line.
+- A `git commit` message carries no co-author line (CLAUDE.md §1).
+
+**Next steps — Rohit**
+1. On Kaggle, open `authentiscan-a5-session-9` and `-10`, Output tab, and download `results_a5_s9.zip` and
+   `results_a5_s10.zip` themselves (not "Download All") into Downloads. An empty Output tab means the run failed:
+   read its log.
+2. Read the summary; confirm or edit the four suggestions; only then give it to the guide.
+3. Say whether WPR 2 was uploaded (then it is locked in `SUBMITTED`) and whether the synopsis was signed and uploaded.
+   If the synopsis was not, take it to the same meeting; it still needs the own-voice pass and the CIFAR-10 reference
+   (`paper2/README.md` item 13).
+4. Revoke the `KGAT_` token and delete that file (item 31).
+
+**Next steps — Claude: the A5 merge** (Git Bash, one shell session; commit first so `git status` is clean)
+
+    R=D:/Desktop/AuthentiScan; S=$R/sem8_major; PY=$S/.venv/Scripts/python.exe; DL=C:/Users/rohit/Downloads
+    IN=C:/Users/rohit/AppData/Local/Temp/a5in; cd $S
+    mkdir -p $IN/s9 $IN/s10; unzip -q $DL/results_a5_s9.zip -d $IN/s9; unzip -q $DL/results_a5_s10.zip -d $IN/s10
+    find $IN -name sm7 -prune -o -name runs.csv -exec cat {} +       # look before merging
+    for n in 9 10; do "$PY" code/merge_runs.py "$(find $IN/s$n -name sm7 -prune -o -name runs.csv -print)" || break; done
+    for id in $(cut -d, -f1 results/runs.csv | tail -n +2); do [ -d results/$id ] || \
+      cp -r "$(find $IN -name sm7 -prune -o -type d -name $id -print)" results/; done
+    "$PY" code/make_tables.py && "$PY" code/make_figures.py && git -C $R status --short
+
+- Look for: one noaug, one res64 and one res128 row; `n_train_images` 90000; Tesla T4; timm 1.0.26; accuracy far from
+  0.50; `best.pt` not staged. **Gate G5:** t6's `varied` column shows one factor per ablation; disclose any
+  `stop_reason=time_budget` and any `torch_version` that differs from the baseline.
+- Then the hand edits in `paper2/README.md` item 9, `build_paper.py`, `check_numbers.py`; raise `VERSION` if the guide
+  has v1 and build the summary; repeat G6 on a clean clone at a short path; update the governing documents.
+- **WPR 3** (week of 28 Dec – 3 Jan, due Wed 6 Jan): write it after the week ends. Done on 31 Dec: results summary for
+  the guide; the empty ViT heat maps traced; timm and licence checks; Paper 2 draft revised; merge rehearsed.
+
+---
+
 **Update 30 Dec 2026:** WPR 1 uploaded (locked). A5 launched on Kaggle in W2 (Rohit); results not yet in the
 repo. WPR 2 rendered. Next: fetch `results_a5_s9.zip` / `results_a5_s10.zip`, merge (17 Oct START HERE steps 2–4),
 then WPR 3 from that work.
 
-## SEMESTER 8 STARTED — SYNOPSIS, MAJOR WPR TRACK, STATUS `[16 Dec 2026]` — START HERE
+## SEMESTER 8 STARTED — SYNOPSIS, MAJOR WPR TRACK, STATUS `[16 Dec 2026]`
 
 **Goal:** Rohit's three asks on 16 Dec 2026: (1) fill the Sem 8 synopsis form ("synopsis format December
 2026.docx") as DOCX + PDF; (2) set up the Sem 8 WPR track like Sem 7, with every week computed; (3) report Sem 8
@@ -90,7 +162,7 @@ blue back cover. After editing any `chapters/*.md`, run `build_report.ps1`.
 
 ---
 
-## START HERE as written 17 Oct 2026 — its A5 and P2 steps still apply (read the 16 Dec 2026 block above first)
+## START HERE as written 17 Oct 2026 — superseded 31 Dec 2026, except its session-start checklist, its facts list (two facts corrected in the 31 Dec block) and the P2 step
 
 **State in one line:** A1–A4 done and gated (G1–G4); A6 done, G6 passed; **P1 draft v1 written and reviewed**
 (`sem8_major/paper2/paper2_draft_v1.md`, assembled from `paper2/sections/*.md`); A5 prepared, not launched;

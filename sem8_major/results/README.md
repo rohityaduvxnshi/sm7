@@ -19,6 +19,10 @@ results/
 ├── gradcam_shared_list.txt   A4: the 8 test images (4 real, 4 fake) every better checkpoint
 │                             classifies correctly; all five galleries' correct panels use them
 ├── gradcam_correct/          A4: per better checkpoint, every correctly classified test path
+├── gradcam_sign_check.csv    31 Dec 2026: why ViT gallery maps are empty - the Grad-CAM sum before
+│                             its ReLU, per gallery image, at all 12 ViT blocks (EfficientNet-B0 as
+│                             control); written by code/gradcam_sign_check.py, which needs the
+│                             checkpoints, so it is not part of the G6 clean-checkout regeneration
 ├── crossgen.csv              one row per cross-generator evaluation of an existing checkpoint:
 │                             run_id, generator, condition, n_real, n_fake,
 │                             acc, precision, recall, f1, auc, ap

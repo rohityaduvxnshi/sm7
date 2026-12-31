@@ -11,13 +11,13 @@ fraction, (b) a quantity derived from those files in this script, with the formu
 (c) an allow-listed external fact whose source is written beside it. Anything else is printed
 with its line and the run exits 1. Skipped on purpose: inserted tables, the reference list,
 headings, HTML comments, code spans, citation keys, Table/Figure/Section references, equation
-labels, the project's citation years 2019-2026, dates, version strings (checked separately
+labels, the years 2019-2027, dates, version strings (checked separately
 against the logged versions) and identifiers such as ViT-B/16 or CIFAR-10.
 
 ponytail: a regex scan, not a parser. A pass means every token coincides with some logged value or
 a rounding of one, not that it is the right value for its sentence. Not caught: integers 0-10
-(exempt), integers up to 50 (they coincide with epoch indices) and most one- or two-decimal
-fractions and percentages (the learning curves and confusion matrices supply hundreds of values).
+(exempt), most integers up to 100 (they coincide with epoch indices and rounded metrics) and most
+one- or two-decimal fractions and percentages (the learning curves and confusion matrices supply hundreds of values).
 Caught: a table-specific value wrong in its last printed digit, e.g. 324.4 for 323.4 min, 18,663
 for 18,662 images, 23.4 for 23.3 GPU-hours. Those other classes stay a reading check against
 results/tables/.
@@ -52,6 +52,7 @@ ALLOW = {
     "2.3": "thirteen best.pt files, 2,286,294,747 bytes, measured 17 Oct 2026 (derived when the files are present)",
     "2.1": "ten canonical best.pt files, 2,081,276,892 bytes, measured 17 Oct 2026 (derived when present)",
     "4.0": "CC BY-NC-SA licence version, data/genimage_access_note.md",
+    "2009": "year of the CIFAR-10 report (title page: April 8, 2009)",
     "48": "companion review s6.1: primary studies", "36": "companion review s6.1: cross-generator tested",
     "90.8": "[C01]", "15.2": "[C23]", "99.9": "[C52]", "54.9": "[C52]", "92.77": "[C36]", "65.77": "[C36]",
     "95.6": "[C11]", "0.9": "[C03] AUC above 0.9 (also SGD momentum in the configs)",
@@ -119,12 +120,30 @@ def harvest_csv(path, pairwise=False):
 
 
 def build_known():
-    # printed tables; pairwise differences only where the prose forms them (t1 / t1b)
+    # printed tables; pairwise differences only where the prose forms them (t1 / t1b, and t6: each
+    # ablation against its baseline)
     for p in sorted((RES / "tables").glob("*.csv")):
-        harvest_csv(p, pairwise=p.name.startswith(("t1_", "t1b_")))
+        harvest_csv(p, pairwise=p.name.startswith(("t1_", "t1b_", "t6_")))
     runs = harvest_csv(RES / "runs.csv")
     harvest_csv(RES / "crossgen.csv")
     harvest_csv(RES / "genimage_verification.csv")
+    # gradcam_sign_check.csv: only the counts the text quotes; its 208 rows would cover most integers
+    # up to 196 and weaken the audit. Final-block ViT maps (how many, how many empty, range of positive
+    # patches in the rest), one block earlier (range per predicted class), and the control's two mostly
+    # negative maps.
+    cam = read_csv(RES / "gradcam_sign_check.csv")
+    vit = [r for r in cam if r["run_id"].startswith("vit_")]
+    final = [int(r["positive_positions"]) for r in vit if r["gallery_layer"] == "True"]
+    quoted = [len(final), final.count(0), min(p for p in final if p), max(final), int(vit[0]["positions"])]
+    for cls in ("real", "fake"):
+        before = [int(r["positive_positions"]) for r in vit
+                  if r["layer"] == "blocks.10.norm1" and r["predicted"] == cls]
+        quoted += [min(before), max(before)]
+    for r in cam:
+        if not r["run_id"].startswith("vit_") and 2 * int(r["positive_positions"]) < int(r["positions"]):
+            quoted += [int(r["positive_positions"]), int(r["positions"])]
+    for n in quoted:
+        add(n)
     # smoke_runs.csv is quarantined (plan s7a): its metrics must never reach the paper, so only its
     # version strings (the laptop's torch/timm builds) count. calibration.csv is not reported at all.
     versions.update(VERSION.findall((RES / "smoke_runs.csv").read_text(encoding="utf-8")))
@@ -180,10 +199,14 @@ def build_known():
             for v in c.values():
                 add(v)
         add(int(cm[0]["pred_real"]) + int(cm[1]["pred_fake"]))
-    # derived totals: GPU time of the canonical and the superseded rows, in minutes and hours
+    # derived totals: GPU time of the canonical, the superseded (t1b) and, once merged, the ablation
+    # rows, in minutes and hours
+    sup = {r["run_id"] for r in read_csv(RES / "tables" / "t1b_convergence_reruns.csv")
+           if r["status"] == "superseded"}
     canon_min = sum(Decimal(rows[rid]["train_time_min"]) for rid in canon)
-    sup_min = sum(Decimal(r["train_time_min"]) for r in runs if r["run_id"] not in canon)
-    for m in (canon_min, sup_min, canon_min + sup_min):
+    sup_min = sum(Decimal(rows[rid]["train_time_min"]) for rid in sup)
+    all_min = sum(Decimal(r["train_time_min"]) for r in runs)
+    for m in (canon_min, sup_min, canon_min + sup_min, all_min - canon_min - sup_min, all_min):
         add(m); add(m / 60)
     # cross-generator bookkeeping and the shared Grad-CAM set
     cg = read_csv(RES / "crossgen.csv")
@@ -195,6 +218,10 @@ def build_known():
             add(len(s))
     add(Decimal(100) / n_test)                                     # accuracy granularity, pct points
     add(224 // 16); add((224 // 16) ** 2)                          # ViT patch grid
+    # ViT input scale: the std its weights expect (0.5) over the ImageNet std code/data.py applies
+    stds = re.search(r"IMAGENET_STD = \((.+?)\)", (ROOT / "code" / "data.py").read_text(encoding="utf-8"))
+    for v in stds.group(1).split(","):
+        add(round(0.5 / float(v), 1))
     # checkpoint archive sizes in GB (local files; the ALLOW entries carry the measured values)
     ckpts = list(RES.glob("*/best.pt"))
     if ckpts:
@@ -211,8 +238,8 @@ def prose_tokens(text):
     text = re.sub(r"https?://\S+", "", text)
     text = re.sub(r"\[C\d+(?:,\s*C\d+)*\]", "", text)
     text = REFLIKE.sub("", text)
-    text = re.sub(rf"\b\d{{1,2}} (?:{MONTHS})\b(?: (?:2019|202[0-6]))?", "", text)
-    text = re.sub(r"\b(?:2019|202[0-6])\b", "", text)            # citation years only
+    text = re.sub(rf"\b\d{{1,2}} (?:{MONTHS})\b(?: (?:2019|202[0-7]))?", "", text)
+    text = re.sub(r"\b(?:2019|202[0-7])\b", "", text)            # citation years and project dates only
     out = []
     for ln, line in enumerate(text.splitlines(), 1):
         if line.lstrip().startswith("#"):

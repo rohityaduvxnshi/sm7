@@ -40,7 +40,9 @@ checkpoint is ever uploaded; cell 2 autodetects all mounts and asserts every id 
 `authentiscan-a5-session-<N>`, same T4-only rule and round-trip as A3. From these sessions
 on, cell 4 passes `--time-budget-min` so a run stops cleanly at its budget
 (`stop_reason=time_budget`) instead of being killed at the 12 h cap. Returns
-`results_a5_s<N>.zip`; merge with `merge_runs.py`, copy the run dirs in, then rerun
+`results_a5_s<N>.zip`; unpack each archive in its own folder outside the repository (both hold a
+`results/runs.csv`), merge that file with `merge_runs.py`, copy in only the run dirs whose run_id is
+now in `results/runs.csv`, then rerun
 `make_tables.py` (t6_ablations appears automatically).
 
 `reference_thirdparty_y5cy5c_keras_cifake.ipynb` is **someone else's public notebook**

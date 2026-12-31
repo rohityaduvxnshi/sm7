@@ -188,6 +188,9 @@ def main():
         return block
 
     text = PLACEHOLDER.sub(repl, text)
+    if not counts["pending"] and re.search(r"\bpending\b", text):
+        raise SystemExit("every table is filled but the prose still calls something pending: make the edits "
+                         "listed in paper2/README.md item 9")
     if "{{" in text.replace("{{refs}}", ""):
         raise SystemExit("unresolved placeholder: " + text[text.index("{{"):text.index("{{") + 60])
 

@@ -13,7 +13,7 @@ The study asks four questions: (RQ1) how much fine-tuning adds over a linear pro
 The contributions are:
 
 1. A matched comparison of four CNN backbones and a ViT benchmark under feature extraction and fine-tuning on CIFAKE, with per-run convergence, parameter counts and training cost reported alongside accuracy, precision, recall, F1, AUC and average precision.
-2. An explanation analysis with Grad-CAM over a shared set of test images for all five backbones, so that the maps compare like with like.
+2. An explanation analysis with Grad-CAM over a shared set of test images for all five backbones, so that the maps of the four CNNs compare like with like; those of the ViT turned out not to be comparable with them (Section 4.4).
 3. A cross-generator evaluation of all ten checkpoints on four unseen generators under two preprocessing conditions, with the confounds that limit its interpretation stated in advance.
 4. A reproducibility protocol in which the data split is a committed file, every run logs its seed, hardware and library versions to a CSV, and every table and figure in this paper is generated from those files by script rather than typed by hand.
 

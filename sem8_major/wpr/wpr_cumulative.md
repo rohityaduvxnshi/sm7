@@ -16,7 +16,7 @@ Pipeline: edit `weeks.py` (the week's `work_done` and any status rows that chang
 | 1 | 14–20 Dec 2026 | 23 Dec 2026 | Register the Major Project on Amizone, prepare the project synopsis with the Semester 8 schedule, and check the state of the implementation started in Semester 7. |
 | 2 | 21–27 Dec 2026 | 30 Dec 2026 | Launch the three ResNet50 ablation runs on Kaggle (augmentation off; input resolution 64 and 128 pixels). |
 | 3 | 28 Dec 2026–3 Jan 2027 | 6 Jan 2027 | Merge the ablation results, regenerate the result tables and figures, and prepare a results summary for the guide. |
-| 4 | 4–10 Jan 2027 | 13 Jan 2027 | Review the results with the guide and settle the open decisions (Grad-CAM method and input normalisation for the ViT, dataset licence, demonstration scope, report format); start the demonstration program. |
+| 4 | 4–10 Jan 2027 | 13 Jan 2027 | Review the results with the guide and settle the open decisions (Grad-CAM method and input normalisation for the ViT, demonstration scope, report format); start the demonstration program. |
 | 5 | 11–17 Jan 2027 | 20 Jan 2027 | Complete the demonstration program (image in; label, confidence and Grad-CAM map out) and start the report with the introduction and literature-summary chapters. |
 | 6 | 18–24 Jan 2027 | 27 Jan 2027 | Write the requirements and design chapters of the report; review and edit the first chapters. |
 | 7 | 25–31 Jan 2027 | 3 Feb 2027 | Write the implementation and results chapters; continue reviewing and editing the chapters. |
